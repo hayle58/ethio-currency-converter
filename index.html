@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የምንዛሬ መቀየሪያ</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #f4f4f4; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        input { width: 80%; padding: 10px; font-size: 18px; border-radius: 8px; border: 1px solid #ddd; }
+        .result { font-size: 28px; color: #248bcf; font-weight: bold; margin: 15px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>የምንዛሬ መቀየሪያ 🇪🇹</h2>
+        <p>የዶላር መጠን (USD):</p>
+        <input type="number" id="usdInput" placeholder="መጠን ያስገቡ..." oninput="calculate()">
+        
+        <div class="result" id="etbResult">0.00 ብር</div>
+        <p>* በዛሬው ግምት 1 USD = 190 ETB</p>
+    </div>
+
+    <script>
+        function calculate() {
+            const usd = document.getElementById('usdInput').value;
+            const rate = 190;
+            const total = usd * rate;
+            
+            if (usd > 0) {
+                document.getElementById('etbResult').innerText = total.toLocaleString() + " ብር";
+            } else {
+                document.getElementById('etbResult').innerText = "0.00 ብር";
+            }
+        }
+    </script>
+</body>
+</html>
